@@ -194,3 +194,76 @@ File css sẽ output như sau:
   background: url('/images/sprite-sdf894a8bdd.png') 0 -9px;
 }
 ```
+
+# Controlling spacing
+
+Nếu bạn muốn có khoảng cách giữa các sprite trong sprite sheet được sinh ra thì có thể viết theo 2 cách sau:
+
+Using import...
+
+```screen.scss
+$sprite-spacing: 5px;
+@import "sprite/*.png";
+```
+Or, if you are using a sprite map...
+
+```screen.scss
+$icons: sprite-map("toolbar/*.png", $spacing: 5px);
+```
+
+# Controlling layout
+
+Compass supports 4 cách khác nhau để layout sprite sheet:
+
+- vertical
+- horizontal
+- diagonal
+- smart
+
+Để set layout các sprites cho sprite sheeet, ta làm như sau:
+
+Using import...
+
+```screen.scss
+$sprite-layout: 'smart';
+@import "sprite/*.png";
+```
+
+Or, if you are using a sprite map...
+
+```screen.scss
+$memus: sprite-map("sprite/*.png", $layout: smart);
+```
+
+# Best practice
+
+```screen.scss
+$memus: sprite-map("sprite/*.png", $layout: smart);
+.about {
+	background: sprite($menus, about);
+ 	&:hover {
+ 		background: sprite($menus, about_hov);
+ 	}
+}
+```
+
+Ở trên, cả `.about` và `&:hover` đều sử dụng lại `background`, đặc biệt là trong thực tế chúng ta sẽ có thêm nhiều properties khác ngoài `background`, nên tốt hơn hết là tạo và sử dụng mixin
+
+```screen.scss
+@mixin x-sprite($sprite,$name){
+	display: inline-block;
+	vertical-align: middle;
+	background:sprite($sprite, $name);
+}
+
+$menus: sprite-map("sprite/*.png", $layout: smart);
+.about {
+  @include x-sprite($menus, about);
+  &:hover {
+    @include x-sprite($menus, about_hov);
+  }
+}
+
+```
+
+Hy vọng bài viết này đã đủ cung cấp kiến thức cơ bản về sử dụng Compass Sprite cho các bạn. Để sử dụng nâng cao, các bạn có thể sử dụng thêm các sprite util của compass như: `sprite-dimensions` ,`sprite-column` ... 
