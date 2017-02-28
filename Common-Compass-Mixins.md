@@ -1,7 +1,8 @@
 # Must use Compass Mixins
 
-| 1  | border-radius   | @include border-radius(1px 3px 5px 7px)                                                                                                 |   |
+| No | CSS             | Compass Mixin Example                                                                                                                   |   |
 |----|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------|---|
+| 1  | border-radius   | @include border-radius(1px 3px 5px 7px)                                                                                                 |   |
 | 2  | box-shadow      | @include box-shadow(0 2px 4px 1px rgba(#000, .3), 5px 5px 10px 3px rgba(orange ,0.1) inset);                                            |   |
 | 3  | text-shadow     | @include text-shadow(rgba(blue, 0.2) 1px 1px 0, rgba(blue, 0.2) 2px 2px 0, rgba(blue, 0.2) 3px 3px 0);                                  |   |
 | 4  | linear-gradient | @include background-image(linear-gradient(#FFF, #999));                                                                                 |   |
