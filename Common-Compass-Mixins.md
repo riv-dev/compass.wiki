@@ -11,9 +11,10 @@
 | 8  | skew            | @include skew(-20deg, -20deg);                                                                                                          |   |
 | 9  | scale           | @include scale(2);                                                                                                                      |   |
 | 10 | translate       | @include translate(20px, 20px);                                                                                                         |   |
-| 11 | opacity         | @include opacity(0.5);                                                                                                                  |   |
-| 12 | inline-block    | @include inline-block;                                                                                                                  |   |
-| 13 | background-size | @include background-size(100px 25px);                                                                                                   |   |
-| 14 | clearfix        | @include clearfix;                                                                                                                      |   |
+| 11 | opacity         | @include opacity(0.5);                                                                                                                  |   |                                                                                                                 
+| 12 | background-size | @include background-size(100px 25px);                                                                                                   |   |
+| 13 | inline-block(optional)    | @include inline-block; 
+|   |
+| 14 | clearfix(optional)        | @include clearfix;                                                                                                                      |   |
 
 Refs: http://www.webdesignleaves.com/wp/htmlcss/675/
